@@ -331,7 +331,7 @@ pipeline{
             steps{
                 script{
                    withDockerRegistry(credentialsId: 'docker', toolName: 'docker'){   
-                       sh "docker build --build-arg TMDB_V3_API_KEY=Put-Your-TMDB-KEY -t netflix ."
+                       sh "docker build --build-arg TMDB_V3_API_KEY=${TMDB_V3_API_KEY} -t netflix ."
                        sh "docker tag netflix baraktullah/netflix:latest "
                        sh "docker push baraktullah/netflix:latest "
                     }
